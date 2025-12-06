@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线购物折扣系统 - 学号0</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h1 i {
+            font-size: 2.2rem;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #2980b9;
+            margin: 20px 0 10px;
+        }
+        
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .left-panel, .right-panel {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .clock-container {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        #digital-clock {
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 3px;
+            margin: 10px 0;
+        }
+        
+        #time-discount-message {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .discount-message {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+            font-size: 1.1rem;
+        }
+        
+        .warning-message {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to right, #2980b9, #1c6ea4);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(41, 128, 185, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        #order-details {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border: 2px dashed #bdc3c7;
+            min-height: 200px;
+            font-size: 1.05rem;
+        }
+        
+        .calculation-step {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .vip-color {
+            color: #9b59b6;
+            font-weight: bold;
+        }
+        
+        .discount-color {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e8f4fc;
+        }
+        
+        .total-row {
+            background-color: #2c3e50 !important;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .special-condition {
+            background-color: #e1f5fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9800;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            padding: 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .student-note {
+            background-color: #ffeaa7;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid #fdcb6e;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            #digital-clock {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-shopping-cart"></i> 在线购物折扣系统</h1>
+        <p>欢迎使用智能购物折扣计算系统，根据时间、客户类型和订单详情自动计算最优价格</p>
+    </header>
+    
+    <div class="student-note">
+        <i class="fas fa-user-graduate"></i> 学号末位：0 - 特殊规则已激活：时间折扣扩大到前20分钟，且加急不加价
+    </div>
+    
+    <div class="container">
+        <div class="left-panel">
+            <div class="clock-container">
+                <h3><i class="far fa-clock"></i> 当前时间</h3>
+                <div id="digital-clock">00:00:00</div>
+                <div id="time-discount-message">正在检测时间折扣...</div>
+            </div>
+            
+            <div class="discount-message" id="page-discount-info">
+                <!-- 这里将通过document.write()添加内容 -->
+            </div>
+            
+            <h2><i class="fas fa-calculator"></i> 订单计算</h2>
+            
+            <div class="form-group">
+                <label for="customerName"><i class="fas fa-user"></i> 客户名称</label>
+                <input type="text" id="customerName" placeholder="请输入您的姓名">
+            </div>
+            
+            <div class="form-group">
+                <label for="price"><i class="fas fa-tag"></i> 商品单价（元）</label>
+                <input type="number" id="price" placeholder="请输入商品单价" min="0" step="0.01">
+            </div>
+            
+            <div class="form-group">
+                <label for="quantity"><i class="fas fa-boxes"></i> 购买数量</label>
+                <input type="number" id="quantity" placeholder="请输入购买数量" min="1" step="1">
+            </div>
+            
+            <div class="form-group">
+                <label for="isVip"><i class="fas fa-crown"></i> 客户类型</label>
+                <select id="isVip">
+                    <option value="false">普通客户</option>
+                    <option value="true">VIP客户</option>
+                </select>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="isUrgent">
+                <label for="isUrgent">加急发货（额外费用）</label>
+            </div>
+            
+            <button class="btn" id="add-order-btn">
+                <i class="fas fa-calculator"></i> 计算订单价格
+            </button>
+            
+            <div id="order-details">
+                <p>订单详情将显示在这里...</p>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <h2><i class="fas fa-chart-bar"></i> 卖家成交总览</h2>
+            <p>以下显示所有订单的历史记录和统计信息：</p>
+            
+            <div id="dashboard">
+                <p>暂无订单记录，添加第一个订单后这里将显示统计信息。</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>在线购物折扣系统 &copy; 2023 | 学号0 - 时间折扣前20分钟，加急不加价</p>
+        <p>本系统根据实时时间、客户类型和购买数量自动计算最优折扣</p>
+    </footer>
+
+    <script>
+        // 第一个方面：使用document.write()方法显示折扣信息
+        document.write(`
+            <div class="discount-message">
+                <h3><i class="fas fa-bullhorn"></i> 购物优惠通知</h3>
+                <p>尊敬的顾客，欢迎光临我们的在线购物网站！</p>
+                <p>1. <span class="vip-color">VIP客户</span>享受<strong>9折</strong>优惠！</p>
+                <p>2. <span class="discount-color">每小时前20分钟内下单</span>享受<strong>85折</strong>时间折扣！</p>
+                <p>3. <span class="highlight">加急服务</span>在前20分钟内下单<strong>不加收费用</strong>！</p>
+                <p>4. 普通客户购买数量超过3件可享受额外折扣！</p>
+                <p>5. 大额订单有额外优惠，详情见结算页面。</p>
+            </div>
+        `);
+        
+        // 第二个方面：创建模拟时钟和时间折扣检测
+        function updateClock() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1; // 月份从0开始
+            const day = now.getDate();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            const second = now.getSeconds();
+            const dayOfWeek = now.getDay();
+            const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+            
+            // 格式化时间显示
+            const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}:${second.toString().padStart(2, '0')}`;
+            const dateString = `${year}年${month}月${day}日 ${weekdays[dayOfWeek]}`;
+            
+            document.getElementById('digital-clock').innerHTML = `${dateString}<br>${timeString}`;
+            
+            // 检测时间折扣（学号0：前20分钟享受折扣）
+            const timeDiscountMessage = document.getElementById('time-discount-message');
+            if (minute < 20) {
+                timeDiscountMessage.innerHTML = `<i class="fas fa-bolt"></i> <strong>时间折扣生效中！</strong> 当前时间前20分钟内，所有订单享受85折优惠！`;
+                timeDiscountMessage.style.backgroundColor = 'rgba(46, 204, 113, 0.3)';
+            } else {
+                timeDiscountMessage.innerHTML = `<i class="fas fa-clock"></i> 当前时间无时间折扣，请在每小时的前20分钟内下单享受85折优惠`;
+                timeDiscountMessage.style.backgroundColor = 'rgba(255, 159, 67, 0.3)';
+            }
+        }
+        
+        // 初始化时钟并每秒更新
+        updateClock();
+        setInterval(updateClock, 1000);
+        
+        // 第三个方面：数据验证函数
+        function validateInput(customerName, price, quantity) {
+            // 验证客户名称不能为空
+            if (!customerName || customerName.trim() === '') {
+                alert('错误：客户名称不能为空！');
+                return false;
+            }
+            
+            // 验证商品单价必须是大于0的数字
+            if (isNaN(price) || price <= 0) {
+                alert('错误：商品单价必须是大于0的数字！');
+                return false;
+            }
+            
+            // 验证数量必须是大于0的整数
+            if (isNaN(quantity) || quantity <= 0 || !Number.isInteger(Number(quantity))) {
+                alert('错误：数量必须是大于0的整数！');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // 第四个方面：实现折扣和加价逻辑（学号0的特殊规则）
+        function calculateOrder() {
+            // 获取表单数据
+            const customerName = document.getElementById('customerName').value;
+            const price = parseFloat(document.getElementById('price').value);
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const isVip = document.getElementById('isVip').value === 'true';
+            const isUrgent = document.getElementById('isUrgent').checked;
+            
+            // 数据验证
+            if (!validateInput(customerName, price, quantity)) {
+                return;
+            }
+            
+            // 获取当前时间（分钟）
+            const now = new Date();
+            const minute = now.getMinutes();
+            
+            // ① 正常总价
+            const baseTotal = price * quantity;
+            
+            // ② VIP折扣
+            const afterVip = isVip ? baseTotal * 0.9 : baseTotal;
+            
+            // ③ 加急费用（学号0特殊规则：前20分钟内不加价）
+            let afterUrgent;
+            if (isUrgent) {
+                // 学号0特殊规则：如果在下单时间前20分钟内，加急不加价
+                if (minute < 20) {
+                    afterUrgent = afterVip; // 不加价
+                } else {
+                    afterUrgent = afterVip * 1.1; // 加价10%
+                }
+            } else {
+                afterUrgent = afterVip;
+            }
+            
+            // ④ 时间折扣（学号0特殊规则：前20分钟享受85折）
+            let finalTotal;
+            let hitTimeDiscount = false;
+            
+            if (minute < 20) {
+                // 学号0特殊规则：时间折扣从前10分钟扩大到前20分钟
+                finalTotal = afterUrgent * 0.85;
+                hitTimeDiscount = true;
+            } else {
+                finalTotal = afterUrgent;
+            }
+            
+            // 学号0特殊规则应用标记
+            const specialConditionApplied = minute < 20 && isUrgent;
+            
+            // 创建订单对象
+            const order = {
+                customerName,
+                price,
+                quantity,
+                isVip,
+                isUrgent,
+                baseTotal: parseFloat(baseTotal.toFixed(2)),
+                afterVip: parseFloat(afterVip.toFixed(2)),
+                afterUrgent: parseFloat(afterUrgent.toFixed(2)),
+                finalTotal: parseFloat(finalTotal.toFixed(2)),
+                minute,
+                hitTimeDiscount,
+                specialConditionApplied,
+                timestamp: now.toLocaleString()
+            };
+            
+            // 保存订单到历史记录
+            saveOrderToHistory(order);
+            
+            // 显示订单详情
+            displayOrderDetails(order);
+            
+            // 更新卖家仪表板
+            renderDashboard();
+        }
+        
+        // 保存订单历史记录
+        let orderHistory = [];
+        
+        function saveOrderToHistory(order) {
+            orderHistory.push(order);
+        }
+        
+        // 显示订单详情
+        function displayOrderDetails(order) {
+            const orderDetails = document.getElementById('order-details');
+            
+            let detailsHTML = `
+                <h3><i class="fas fa-file-invoice-dollar"></i> 订单详情</h3>
+                <div class="calculation-step">客户名称：<strong>${order.customerName}</strong></div>
+                <div class="calculation-step">商品单价：<strong>${order.price.toFixed(2)} 元</strong></div>
+                <div class="calculation-step">购买数量：<strong>${order.quantity} 件</strong></div>
+                <div class="calculation-step">客户类型：<strong class="${order.isVip ? 'vip-color' : ''}">${order.isVip ? 'VIP客户' : '普通客户'}</strong></div>
+                <div class="calculation-step">加急服务：<strong class="${order.isUrgent ? 'highlight' : ''}">${order.isUrgent ? '是' : '否'}</strong></div>
+                <div class="calculation-step">下单时间：<strong>${order.timestamp}</strong> (分钟值：${order.minute})</div>
+                <hr style="margin: 15px 0;">
+                <div class="calculation-step">① 基础总价：<strong>${order.baseTotal.toFixed(2)} 元</strong> (单价 × 数量)</div>
+            `;
+            
+            if (order.isVip) {
+                detailsHTML += `<div class="calculation-step">② VIP折扣后：<strong class="vip-color">${order.afterVip.toFixed(2)} 元</strong> (9折)</div>`;
+            } else {
+                detailsHTML += `<div class="calculation-step">② VIP折扣：<strong>不适用</strong></div>`;
+            }
+            
+            if (order.isUrgent) {
+                if (order.minute < 20) {
+                    detailsHTML += `<div class="calculation-step">③ 加急服务：<strong>${order.afterUrgent.toFixed(2)} 元</strong> (前20分钟内，加急不加价)</div>`;
+                } else {
+                    detailsHTML += `<div class="calculation-step">③ 加急服务后：<strong class="highlight">${order.afterUrgent.toFixed(2)} 元</strong> (加价10%)</div>`;
+                }
+            } else {
+                detailsHTML += `<div class="calculation-step">③ 加急服务：<strong>未选择</strong></div>`;
+            }
+            
+            if (order.hitTimeDiscount) {
+                detailsHTML += `<div class="calculation-step">④ 时间折扣后：<strong class="discount-color">${order.finalTotal.toFixed(2)} 元</strong> (85折，前20分钟)</div>`;
+            } else {
+                detailsHTML += `<div class="calculation-step">④ 时间折扣：<strong>不适用</strong> (非前20分钟)</div>`;
+            }
+            
+            // 学号0特殊规则提示
+            if (order.specialConditionApplied) {
+                detailsHTML += `
+                    <div class="special-condition">
+                        <i class="fas fa-star"></i> <strong>学号0特殊规则已应用：</strong>
+                        <p>1. 时间折扣扩大到前20分钟（当前时间：${order.minute}分钟）</p>
+                        <p>2. 加急服务在前20分钟内不加收费用</p>
+                    </div>
+                `;
+            }
+            
+            detailsHTML += `
+                <div style="margin-top: 20px; padding: 15px; background-color: #2c3e50; color: white; border-radius: 8px;">
+                    <h3 style="color: white; margin-bottom: 10px;">最终支付金额：<strong>${order.finalTotal.toFixed(2)} 元</strong></h3>
+                    <p>${order.customerName} ${order.isVip ? 'VIP' : '普通'}客户，您需要支付 <strong>${order.finalTotal.toFixed(2)} 元</strong></p>
+                </div>
+            `;
+            
+            orderDetails.innerHTML = detailsHTML;
+        }
+        
+        // 第五个方面：实现卖家浏览成交历史
+        function renderDashboard() {
+            const dashboard = document.getElementById('dashboard');
+            
+            if (orderHistory.length === 0) {
+                dashboard.innerHTML = '<p>暂无订单记录，添加第一个订单后这里将显示统计信息。</p>';
+                return;
+            }
+            
+            // 计算统计信息
+            let totalOrders = orderHistory.length;
+            let totalRevenue = 0;
+            let totalItems = 0;
+            let vipOrders = 0;
+            let urgentOrders = 0;
+            let timeDiscountOrders = 0;
+            
+            orderHistory.forEach(order => {
+                totalRevenue += order.finalTotal;
+                totalItems += order.quantity;
+                if (order.isVip) vipOrders++;
+                if (order.isUrgent) urgentOrders++;
+                if (order.hitTimeDiscount) timeDiscountOrders++;
+            });
+            
+            let dashboardHTML = `
+                <h3><i class="fas fa-chart-pie"></i> 销售统计</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px;">
+                    <div style="background-color: #3498db; color: white; padding: 15px; border-radius: 8px;">
+                        <h4>总订单数</h4>
+                        <p style="font-size: 2rem; font-weight: bold;">${totalOrders}</p>
+                    </div>
+                    <div style="background-color: #2ecc71; color: white; padding: 15px; border-radius: 8px;">
+                        <h4>总销售额</h4>
+                        <p style="font-size: 2rem; font-weight: bold;">${totalRevenue.toFixed(2)}元</p>
+                    </div>
+                    <div style="background-color: #9b59b6; color: white; padding: 15px; border-radius: 8px;">
+                        <h4>VIP订单</h4>
+                        <p style="font-size: 2rem; font-weight: bold;">${vipOrders}</p>
+                    </div>
+                    <div style="background-color: #e74c3c; color: white; padding: 15px; border-radius: 8px;">
+                        <h4>加急订单</h4>
+                        <p style="font-size: 2rem; font-weight: bold;">${urgentOrders}</p>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-history"></i> 订单历史记录</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>客户名称</th>
+                            <th>单价</th>
+                            <th>数量</th>
+                            <th>客户类型</th>
+                            <th>加急</th>
+                            <th>时间折扣</th>
+                            <th>最终金额</th>
+                            <th>时间</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            // 添加历史订单行
+            orderHistory.forEach((order, index) => {
+                dashboardHTML += `
+                    <tr>
+                        <td>${order.customerName}</td>
+                        <td>${order.price.toFixed(2)}元</td>
+                        <td>${order.quantity}</td>
+                        <td class="${order.isVip ? 'vip-color' : ''}">${order.isVip ? 'VIP' : '普通'}</td>
+                        <td class="${order.isUrgent ? 'highlight' : ''}">${order.isUrgent ? '是' : '否'}</td>
+                        <td class="${order.hitTimeDiscount ? 'discount-color' : ''}">${order.hitTimeDiscount ? '是' : '否'}</td>
+                        <td><strong>${order.finalTotal.toFixed(2)}元</strong></td>
+                        <td>${order.timestamp}</td>
+                    </tr>
+                `;
+            });
+            
+            // 添加总计行
+            dashboardHTML += `
+                    <tr class="total-row">
+                        <td colspan="2"><strong>总计</strong></td>
+                        <td><strong>${totalItems}件</strong></td>
+                        <td colspan="3"></td>
+                        <td><strong>${totalRevenue.toFixed(2)}元</strong></td>
+                        <td><strong>${totalOrders}单</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 8px;">
+                <h4><i class="fas fa-info-circle"></i> 统计摘要</h4>
+                <p>• 平均订单金额：<strong>${(totalRevenue / totalOrders).toFixed(2)}元</strong></p>
+                <p>• VIP订单比例：<strong>${((vipOrders / totalOrders) * 100).toFixed(1)}%</strong></p>
+                <p>• 时间折扣订单：<strong>${timeDiscountOrders}单 (${((timeDiscountOrders / totalOrders) * 100).toFixed(1)}%)</strong></p>
+                <p>• 学号0特殊规则应用：<strong>${orderHistory.filter(order => order.specialConditionApplied).length}单</strong></p>
+            </div>
+            `;
+            
+            dashboard.innerHTML = dashboardHTML;
+        }
+        
+        // 初始化事件监听器
+        document.getElementById('add-order-btn').addEventListener('click', calculateOrder);
+        
+        // 初始渲染仪表板
+        renderDashboard();
+        
+        // 添加示例数据用于演示
+        window.onload = function() {
+            // 添加一些示例订单
+            const exampleOrders = [
+                {
+                    customerName: "张三",
+                    price: 100,
+                    quantity: 2,
+                    isVip: true,
+                    isUrgent: true,
+                    minute: 5,
+                    timestamp: new Date().toLocaleString()
+                },
+                {
+                    customerName: "李四",
+                    price: 50,
+                    quantity: 5,
+                    isVip: false,
+                    isUrgent: false,
+                    minute: 25,
+                    timestamp: new Date().toLocaleString()
+                }
+            ];
+            
+            // 计算示例订单并添加到历史
+            exampleOrders.forEach(orderData => {
+                const baseTotal = orderData.price * orderData.quantity;
+                const afterVip = orderData.isVip ? baseTotal * 0.9 : baseTotal;
+                
+                // 学号0特殊规则：前20分钟内加急不加价
+                let afterUrgent;
+                if (orderData.isUrgent) {
+                    afterUrgent = orderData.minute < 20 ? afterVip : afterVip * 1.1;
+                } else {
+                    afterUrgent = afterVip;
+                }
+                
+                const finalTotal = orderData.minute < 20 ? afterUrgent * 0.85 : afterUrgent;
+                
+                const order = {
+                    ...orderData,
+                    baseTotal: parseFloat(baseTotal.toFixed(2)),
+                    afterVip: parseFloat(afterVip.toFixed(2)),
+                    afterUrgent: parseFloat(afterUrgent.toFixed(2)),
+                    finalTotal: parseFloat(finalTotal.toFixed(2)),
+                    hitTimeDiscount: orderData.minute < 20,
+                    specialConditionApplied: orderData.minute < 20 && orderData.isUrgent
+                };
+                
+                orderHistory.push(order);
+            });
+            
+            // 更新仪表板显示
+            renderDashboard();
+        };
+    </script>
+</body>
+</html>
